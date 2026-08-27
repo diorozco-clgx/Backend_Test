@@ -1,3 +1,5 @@
+🇪🇸 [Versión en español](test-plan.es.md)
+
 # Test Plan — Product Service and Order Service
 
 > 📌 Proactive: drafted from spec while Mal scaffolds the solution and before Zoe/Wash implement services — expect adjustments once real interfaces exist.

@@ -5,6 +5,7 @@ using OrderService.Application.Contracts;
 using OrderService.Application.Orders.Commands;
 using OrderService.Application.Orders.Queries;
 using OrderService.Application.Services;
+using OrderService.Api.Models;
 
 namespace OrderService.Api.Controllers;
 
@@ -25,6 +26,10 @@ public sealed class OrdersController : ControllerBase
     {
     }
 
+    /// <summary>
+    /// Gets all orders by dispatching a <see cref="GetOrdersQuery" /> through MediatR.
+    /// </summary>
+    /// <response code="200">Returns the current list of orders.</response>
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<OrderDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetOrders(CancellationToken cancellationToken)
@@ -33,18 +38,32 @@ public sealed class OrdersController : ControllerBase
         return Ok(orders);
     }
 
+    /// <summary>
+    /// Gets a single order by id by dispatching a <see cref="GetOrderByIdQuery" /> through MediatR.
+    /// </summary>
+    /// <param name="id">The order identifier.</param>
+    /// <param name="cancellationToken">The request cancellation token.</param>
+    /// <response code="200">Returns the requested order.</response>
+    /// <response code="404">Returned when the order does not exist.</response>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<OrderDto>> GetOrderById(int id, CancellationToken cancellationToken)
     {
         var order = await mediator.Send(new GetOrderByIdQuery(id), cancellationToken);
         return order is null ? NotFound() : Ok(order);
     }
 
+    /// <summary>
+    /// Creates a new order by dispatching a <see cref="CreateOrderCommand" /> through MediatR.
+    /// </summary>
+    /// <param name="request">The order creation payload.</param>
+    /// <param name="cancellationToken">The request cancellation token.</param>
+    /// <response code="201">Returns the created order.</response>
+    /// <response code="400">Returned when validation or business rules fail.</response>
     [HttpPost]
     [ProducesResponseType(typeof(OrderDto), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<OrderDto>> CreateOrder(
         [FromBody] CreateOrderRequest request,
         CancellationToken cancellationToken)
@@ -53,10 +72,19 @@ public sealed class OrdersController : ControllerBase
         return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, order);
     }
 
+    /// <summary>
+    /// Updates an order's status by dispatching an <see cref="UpdateOrderStatusCommand" /> through MediatR.
+    /// </summary>
+    /// <param name="id">The order identifier.</param>
+    /// <param name="request">The status update payload.</param>
+    /// <param name="cancellationToken">The request cancellation token.</param>
+    /// <response code="200">Returns the updated order.</response>
+    /// <response code="400">Returned when the status change is invalid.</response>
+    /// <response code="404">Returned when the order does not exist.</response>
     [HttpPut("{id:int}/status")]
     [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<OrderDto>> UpdateOrderStatus(
         int id,
         [FromBody] UpdateOrderStatusRequest request,

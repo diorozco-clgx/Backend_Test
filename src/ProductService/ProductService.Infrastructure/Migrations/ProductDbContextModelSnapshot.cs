@@ -61,7 +61,7 @@ namespace ProductService.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sample catalog item for initial scaffolding.",
+                            Description = "Full-size wired keyboard with quiet membrane switches, spill-resistant tray, and a numeric keypad for everyday office work.",
                             Name = "Starter Keyboard",
                             Price = 49.99m,
                             Stock = 25,
@@ -71,7 +71,7 @@ namespace ProductService.Infrastructure.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sample catalog item for initial scaffolding.",
+                            Description = "Contoured wireless mouse with adjustable DPI, silent clicks, and textured side grips designed for long work sessions.",
                             Name = "Ergonomic Mouse",
                             Price = 29.99m,
                             Stock = 40,
@@ -81,7 +81,7 @@ namespace ProductService.Infrastructure.Migrations
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sample catalog item for initial scaffolding.",
+                            Description = "Eight-in-one USB-C dock with dual HDMI outputs, gigabit ethernet, SD card readers, and 100W passthrough charging.",
                             Name = "USB-C Dock",
                             Price = 119.99m,
                             Stock = 12,
@@ -91,7 +91,7 @@ namespace ProductService.Infrastructure.Migrations
                         {
                             Id = 4,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sample catalog item for initial scaffolding.",
+                            Description = "27-inch QHD IPS monitor with a 75Hz refresh rate, ultra-thin bezels, and height-adjustable stand for dual-screen desks.",
                             Name = "27-inch Monitor",
                             Price = 249.99m,
                             Stock = 8,
@@ -101,10 +101,80 @@ namespace ProductService.Infrastructure.Migrations
                         {
                             Id = 5,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sample catalog item for initial scaffolding.",
+                            Description = "Over-ear USB gaming headset with virtual 7.1 surround sound, flip-to-mute microphone, and breathable memory-foam earcups.",
                             Name = "Mechanical Headset",
                             Price = 89.99m,
                             Stock = 16,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Dual-band Wi-Fi 6 router with OFDMA support, four gigabit LAN ports, and parental controls for busy home offices.",
+                            Name = "Wi-Fi 6 Router",
+                            Price = 179.99m,
+                            Stock = 9,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Full HD webcam with autofocus, dual noise-reducing microphones, and a privacy shutter for remote meetings.",
+                            Name = "1080p Webcam",
+                            Price = 59.99m,
+                            Stock = 22,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Pocket-sized USB 3.2 solid-state drive delivering up to 1,050 MB/s transfers for project backups and media libraries.",
+                            Name = "Portable SSD 1TB",
+                            Price = 129.99m,
+                            Stock = 14,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Aluminum ventilated laptop stand with adjustable height and angle settings to improve posture at shared desks.",
+                            Name = "Laptop Stand",
+                            Price = 39.99m,
+                            Stock = 31,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Compact GaN wall charger with dual USB-C ports capable of fast-charging laptops, tablets, and phones from one outlet.",
+                            Name = "USB-C Charger 65W",
+                            Price = 49.99m,
+                            Stock = 2,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "True wireless earbuds with active noise cancellation, transparency mode, and a 24-hour charging case.",
+                            Name = "Noise-Cancelling Earbuds",
+                            Price = 149.99m,
+                            Stock = 18,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ergonomic mesh office chair with adjustable lumbar support, 3D armrests, and a reclining synchro-tilt mechanism.",
+                            Name = "Mesh Office Chair",
+                            Price = 399.99m,
+                            Stock = 6,
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });

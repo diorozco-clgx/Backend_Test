@@ -8,6 +8,9 @@ namespace ProductService.Api.Controllers;
 [Route("api/[controller]")]
 public sealed class ProductsController(IProductAppService productAppService) : ControllerBase
 {
+    /// <summary>
+    /// Retrieves a paginated list of products.
+    /// </summary>
     [HttpGet]
     [ProducesResponseType(typeof(PagedResult<ProductDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<PagedResult<ProductDto>>> GetProducts(
@@ -19,6 +22,9 @@ public sealed class ProductsController(IProductAppService productAppService) : C
         return Ok(products);
     }
 
+    /// <summary>
+    /// Retrieves a single product by its identifier.
+    /// </summary>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -28,6 +34,9 @@ public sealed class ProductsController(IProductAppService productAppService) : C
         return Ok(product);
     }
 
+    /// <summary>
+    /// Creates a new product.
+    /// </summary>
     [HttpPost]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -39,6 +48,9 @@ public sealed class ProductsController(IProductAppService productAppService) : C
         return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
     }
 
+    /// <summary>
+    /// Updates an existing product.
+    /// </summary>
     [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -52,6 +64,9 @@ public sealed class ProductsController(IProductAppService productAppService) : C
         return Ok(product);
     }
 
+    /// <summary>
+    /// Deletes a product by its identifier.
+    /// </summary>
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

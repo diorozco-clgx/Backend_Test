@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using FluentValidation;
+using OrderService.Api.Models;
 
 namespace OrderService.Api.Middleware;
 
@@ -25,7 +26,7 @@ internal sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<
             context.Response.StatusCode = statusCode;
             context.Response.ContentType = "application/json";
 
-            var response = new ErrorResponse(
+            var response = new ApiErrorResponse(
                 correlationId,
                 statusCode,
                 message,
@@ -54,10 +55,4 @@ internal sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<
         };
     }
 
-    private sealed record ErrorResponse(
-        string CorrelationId,
-        int StatusCode,
-        string Message,
-        DateTime TimestampUtc,
-        Dictionary<string, string[]>? Errors);
 }
