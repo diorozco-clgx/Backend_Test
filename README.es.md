@@ -106,17 +106,3 @@ Esa división mantiene separados los temas del catálogo y los del flujo de pedi
 - El middleware centralizado de excepciones devuelve un sobre JSON de error compartido con correlation id, status code, message, timestamp y errores de validación opcionales
 - Serilog está configurado en ambas APIs para registro en consola/archivo
 
-## Decisiones técnicas registradas en el repositorio
-
-- **Contrato de paginación**: `GET /api/products?page={n}&pageSize={n}` devuelve `{ totalCount, items }`
-- **Política de reintentos**: `OrderService` reintenta fallas HTTP transitorias de ProductService 3 veces con retroceso exponencial (`2^n` segundos)
-- **Compensación de CQRS**: la solución usa intencionalmente servicios de aplicación enfocados en lugar de MediatR/CQRS para mantener la implementación ligera
-- **Red de Docker**: los contenedores se comunican por nombre de servicio en `ordermanagement-network`; `orderservice` llega a `productservice` en `http://productservice:8080`
-- **Brecha de health checks**: los health checks a nivel de compose se pospusieron porque aún no existe un endpoint `/health` ni un registro de health checks de ASP.NET Core
-
-## Brechas conocidas / elementos extra no realizados
-
-- **Sin pipeline de MediatR/CQRS**: la capa de aplicación usa app services directos en lugar de commands/queries/handlers
-- **Sin endpoints de health checks aún**: ninguna API expone `/health`, y compose actualmente no realiza comprobaciones de salud del servicio
-- **Sin pipeline de CI/CD**: todavía no existe automatización de build/test/deploy en el repositorio
-- **Sin descubrimiento real de servicios ni capa de gateway**: la ejecución local y en contenedores depende de base URLs fijas y de Docker DNS, en lugar de un registro o gateway
