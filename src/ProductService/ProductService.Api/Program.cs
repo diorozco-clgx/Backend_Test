@@ -84,8 +84,10 @@ builder.Services.AddHealthChecks()
     .AddDbContextCheck<ProductDbContext>();
 
 var app = builder.Build();
-using (var scope = app.Services.CreateScope())
+var autoMigrate = builder.Configuration.GetValue("Database:AutoMigrate", true);
+if (autoMigrate)
 {
+    using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<ProductDbContext>();
     dbContext.Database.Migrate();
 }

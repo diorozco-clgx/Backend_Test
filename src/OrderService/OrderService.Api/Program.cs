@@ -1,9 +1,11 @@
 using OrderService.Api.Middleware;
+using OrderService.Api.Models;
 using OrderService.Application;
 using OrderService.Infrastructure;
 using OrderService.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 using Serilog;
 using System.Reflection;
@@ -17,6 +19,10 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
     .Enrich.FromLogContext());
 
 builder.Services.AddControllers();
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = ApiErrorResponseFactory.CreateValidationErrorResponse;
+});
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
 builder.Services.AddCors(options =>
 {
@@ -56,9 +62,10 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
-
-using (var scope = app.Services.CreateScope())
+var autoMigrate = builder.Configuration.GetValue("Database:AutoMigrate", true);
+if (autoMigrate)
 {
+    using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
     dbContext.Database.Migrate();
 }

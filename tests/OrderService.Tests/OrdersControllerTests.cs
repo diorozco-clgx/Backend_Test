@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using OrderService.Api.Controllers;
+using OrderService.Api.Models;
 using OrderService.Application.Contracts;
 using OrderService.Application.Orders.Commands;
 using OrderService.Application.Orders.Queries;
@@ -60,12 +61,17 @@ public sealed class OrdersControllerTests
         mediator
             .Setup(service => service.Send(It.Is<GetOrderByIdQuery>(query => query.Id == 99), It.IsAny<CancellationToken>()))
             .ReturnsAsync((OrderDto?)null);
-        var controller = CreateController();
+        var controller = CreateController("order-corr-99");
 
         var result = await controller.GetOrderById(99, CancellationToken.None);
 
-        result.Result.Should().BeOfType<NotFoundResult>()
-            .Which.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        var notFoundResult = result.Result.Should().BeOfType<NotFoundObjectResult>().Subject;
+        notFoundResult.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        var response = notFoundResult.Value.Should().BeOfType<ApiErrorResponse>().Subject;
+        response.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        response.CorrelationId.Should().Be("order-corr-99");
+        response.Message.Should().Be("Order 99 was not found.");
+        response.Errors.Should().BeNull();
         mediator.Verify(
             service => service.Send(It.Is<GetOrderByIdQuery>(query => query.Id == 99), It.IsAny<CancellationToken>()),
             Times.Once);
@@ -163,7 +169,21 @@ public sealed class OrdersControllerTests
         await act.Should().ThrowAsync<ValidationException>();
     }
 
-    private OrdersController CreateController() => new(mediator.Object);
+    private OrdersController CreateController(string? correlationId = null)
+    {
+        var controller = new OrdersController(mediator.Object);
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext()
+        };
+
+        if (!string.IsNullOrWhiteSpace(correlationId))
+        {
+            controller.HttpContext.Request.Headers["X-Correlation-ID"] = correlationId;
+        }
+
+        return controller;
+    }
 
     private static OrderDto CreateOrderDto(int id, OrderStatus status = OrderStatus.Pending) =>
         new(

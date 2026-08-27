@@ -38,3 +38,4 @@ project.fragment.lock.json
 # Logs
 logs/
 *.log
+/docs/project-overview.pdf

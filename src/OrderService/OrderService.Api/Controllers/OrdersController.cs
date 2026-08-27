@@ -51,7 +51,12 @@ public sealed class OrdersController : ControllerBase
     public async Task<ActionResult<OrderDto>> GetOrderById(int id, CancellationToken cancellationToken)
     {
         var order = await mediator.Send(new GetOrderByIdQuery(id), cancellationToken);
-        return order is null ? NotFound() : Ok(order);
+        return order is null
+            ? NotFound(ApiErrorResponseFactory.Create(
+                HttpContext,
+                StatusCodes.Status404NotFound,
+                $"Order {id} was not found."))
+            : Ok(order);
     }
 
     /// <summary>

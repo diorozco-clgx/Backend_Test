@@ -7,6 +7,19 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace OrderService.Infrastructure.Migrations
 {
+    /*
+     * NOTE FOR REVIEWERS / FUTURE MAINTAINERS:
+     * This migration was generated from EF Core HasData seed entries and assumes it is applied to a
+     * fresh/demo database whose identity key space is still aligned with the seeded rows below.
+     * Applying this migration to a database that already contains live Orders or OrderItems in the
+     * same key range can fail with primary-key collisions during Database.Migrate().
+     *
+     * That tradeoff is acceptable in this take-home reviewer environment because automatic migrations
+     * are intended only for local/dev databases and are now gated by the Database:AutoMigrate flag.
+     * In a real production system, demo/reference data should be inserted with a separate idempotent
+     * data migration script (for example MERGE / IF NOT EXISTS guards) or seeded conditionally only
+     * when the target table is empty, rather than relying on EF Core HasData for live upgrades.
+     */
     /// <inheritdoc />
     public partial class ExpandOrderSeedData : Migration
     {

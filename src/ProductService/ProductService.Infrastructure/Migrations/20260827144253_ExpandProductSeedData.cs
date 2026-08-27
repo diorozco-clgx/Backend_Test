@@ -5,6 +5,15 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
+/*
+ * WARNING: This migration was generated from EF Core HasData seed data and assumes a fresh/empty database.
+ * HasData-based seed migrations are not safe to apply against databases that already contain live rows using
+ * the same identity key range, because the generated INSERT statements target fixed primary key values.
+ *
+ * In a real production system, demo/seed data should be handled outside HasData with an idempotent approach,
+ * such as a MERGE / IF NOT EXISTS script or conditional startup seeding that checks for existing rows first.
+ */
+
 namespace ProductService.Infrastructure.Migrations
 {
     /// <inheritdoc />
