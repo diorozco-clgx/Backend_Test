@@ -106,17 +106,4 @@ That split keeps catalog concerns separate from order workflow concerns, while s
 - Centralized exception middleware returns a shared JSON error envelope with correlation id, status code, message, timestamp, and optional validation errors
 - Serilog is configured in both APIs for console/file logging
 
-## Technical decisions captured in the repo
 
-- **Pagination contract**: `GET /api/products?page={n}&pageSize={n}` returns `{ totalCount, items }`
-- **Retry policy**: `OrderService` retries transient ProductService HTTP failures 3 times with exponential backoff (`2^n` seconds)
-- **CQRS tradeoff**: the solution intentionally uses focused application services instead of MediatR/CQRS to keep the implementation lean
-- **Docker networking**: containers communicate by service name on `ordermanagement-network`; `orderservice` reaches `productservice` at `http://productservice:8080`
-- **Health-check gap**: compose-level health checks were deferred because no `/health` endpoint or ASP.NET Core health-check registration exists yet
-
-## Known gaps / bonus items not done
-
-- **No MediatR/CQRS pipeline**: the application layer uses direct app services instead of commands/queries/handlers
-- **No health-check endpoints yet**: neither API exposes `/health`, and compose does not currently perform service health probing
-- **No CI/CD pipeline**: there is no build/test/deploy automation in the repository yet
-- **No real service discovery or gateway layer**: local and container execution rely on fixed base URLs and Docker DNS rather than a registry or gateway
